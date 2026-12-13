@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LUNARA — Astrology, Tarot & Feng Shui Guidance</title>
+<meta name="description" content="Personal astrology readings, tarot guidance and feng shui audits. Curated crystals and ritual tools. Guidance written in the stars.">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#0d0b1e; --bg2:#161331; --panel:#1c1839; --line:#2e2854;
+  --gold:#d4af7a; --gold2:#e8cf9f; --ink:#f2ecdf; --mut:#a99f8c; --vio:#8b7bd8;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Segoe UI',Helvetica,Arial,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;line-height:1.65;letter-spacing:.2px}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:var(--sans);cursor:pointer}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+/* ===== nav ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(13,11,30,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+.logo{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:24px;font-weight:600;letter-spacing:4px;color:var(--gold2)}
+.logo .moon{font-size:22px;color:var(--gold)}
+.nav-links{display:flex;gap:26px;align-items:center}
+.nav-links a{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--mut);padding:6px 0;border-bottom:1px solid transparent;transition:.25s}
+.nav-links a:hover,.nav-links a.on{color:var(--gold2);border-color:var(--gold)}
+.cart-btn{display:flex;align-items:center;gap:8px;background:none;border:1px solid var(--line);color:var(--gold2);padding:8px 16px;border-radius:999px;font-size:13px;letter-spacing:1px;transition:.25s}
+.cart-btn:hover{border-color:var(--gold)}
+.cart-n{background:var(--gold);color:#1a1530;border-radius:999px;min-width:20px;height:20px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:500;padding:0 5px}
+.burger{display:none;background:none;border:none;color:var(--gold2);font-size:24px}
+/* ===== views ===== */
+.view{display:none}
+.view.on{display:block}
+/* ===== hero ===== */
+.hero{position:relative;min-height:560px;display:flex;align-items:center;overflow:hidden}
+.hero img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
+.hero .shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(13,11,30,.92) 0%,rgba(13,11,30,.55) 45%,rgba(13,11,30,.15) 100%)}
+.hero-in{position:relative;z-index:2;padding:90px 0}
+.kicker{display:flex;align-items:center;gap:12px;color:var(--gold);font-size:13px;letter-spacing:4px;text-transform:uppercase;margin-bottom:18px}
+.kicker::before{content:"";width:36px;height:1px;background:var(--gold)}
+h1{font-family:var(--serif);font-size:clamp(40px,6vw,68px);font-weight:600;line-height:1.12;max-width:560px}
+h1 em{font-style:italic;color:var(--gold2)}
+.hero p.sub{max-width:460px;color:var(--mut);margin:20px 0 34px;font-size:16px}
+.cta-row{display:flex;gap:16px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 30px;border-radius:999px;font-size:14px;letter-spacing:2px;text-transform:uppercase;transition:.25s;border:1px solid var(--gold)}
+.btn.solid{background:var(--gold);color:#1a1530;font-weight:500}
+.btn.solid:hover{background:var(--gold2)}
+.btn.ghost{background:transparent;color:var(--gold2)}
+.btn.ghost:hover{background:rgba(212,175,122,.12)}
+/* ===== trust ===== */
+.trust{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:var(--bg2)}
+.trust-in{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 0;text-align:center}
+.trust b{font-family:var(--serif);font-size:30px;color:var(--gold2);font-weight:600;display:block}
+.trust small{color:var(--mut);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+/* ===== sections ===== */
+section{padding:84px 0}
+.sec-head{text-align:center;margin-bottom:52px}
+.sec-head .kicker{justify-content:center}
+.sec-head .kicker::after{content:"";width:36px;height:1px;background:var(--gold)}
+h2{font-family:var(--serif);font-size:clamp(30px,4vw,44px);font-weight:600}
+.sec-head p{color:var(--mut);max-width:560px;margin:12px auto 0}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+/* cards */
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:30px;display:flex;flex-direction:column;gap:14px;transition:.3s}
+.card:hover{transform:translateY(-4px);border-color:var(--gold)}
+.card .sym{font-size:30px;color:var(--gold)}
+.card h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.card p{color:var(--mut);font-size:14px;flex:1}
+.price{font-family:var(--serif);font-size:26px;color:var(--gold2)}
+.price small{font-size:13px;color:var(--mut);font-family:var(--sans)}
+.card .btn{justify-content:center;padding:11px 20px;font-size:12px}
+.tagrow{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:11px;letter-spacing:1px;color:var(--vio);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+/* product */
+.prod{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.3s}
+.prod:hover{transform:translateY(-4px);border-color:var(--gold)}
+.prod .ph{aspect-ratio:1/1;overflow:hidden}
+.prod .ph img{width:100%;height:100%;object-fit:cover;transition:.5s}
+.prod:hover .ph img{transform:scale(1.05)}
+.prod .pb{padding:20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.prod h3{font-family:var(--serif);font-size:20px;font-weight:600}
+.prod p{color:var(--mut);font-size:13px;flex:1}
+.prod .row{display:flex;align-items:center;justify-content:space-between;margin-top:6px}
+.prod .price{font-size:22px}
+.add{background:none;border:1px solid var(--gold);color:var(--gold2);border-radius:999px;padding:8px 16px;font-size:12px;letter-spacing:1px;transition:.25s}
+.add:hover{background:var(--gold);color:#1a1530}
+.grad-ph{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;font-size:56px;color:var(--gold);background:radial-gradient(circle at 30% 25%,#2a2450 0%,#161331 60%,#0d0b1e 100%)}
+/* journal */
+.jcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;transition:.3s;cursor:pointer}
+.jcard:hover{transform:translateY(-4px);border-color:var(--gold)}
+.jhead{height:150px;display:flex;align-items:center;justify-content:center;font-size:44px;color:var(--gold2)}
+.j1{background:linear-gradient(135deg,#241d4d,#3d2a63)}
+.j2{background:linear-gradient(135deg,#1d2a4d,#274060)}
+.j3{background:linear-gradient(135deg,#3a2450,#5a2f55)}
+.j4{background:linear-gradient(135deg,#2a1d4d,#4a3a70)}
+.jbody{padding:22px;display:flex;flex-direction:column;gap:10px;flex:1}
+.jbody small{color:var(--vio);letter-spacing:2px;font-size:11px;text-transform:uppercase}
+.jbody h3{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.3}
+.jbody p{color:var(--mut);font-size:13px;flex:1}
+.jbody .more{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+/* article */
+.article{max-width:760px;margin:0 auto;padding:70px 24px}
+.article h1{font-size:clamp(30px,4.5vw,46px);max-width:none;margin:10px 0 24px}
+.article .meta{color:var(--vio);font-size:12px;letter-spacing:2px;text-transform:uppercase}
+.article p{color:#cfc6b4;margin-bottom:18px;font-size:16px}
+.article h3{font-family:var(--serif);font-size:24px;color:var(--gold2);margin:28px 0 12px}
+.back{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-size:13px;letter-spacing:2px;text-transform:uppercase;margin-bottom:20px;background:none;border:none}
+/* about */
+.about-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:50px;align-items:center}
+.about-grid img{border-radius:18px;border:1px solid var(--line)}
+.about-grid h2{margin-bottom:18px}
+.about-grid p{color:var(--mut);margin-bottom:14px;font-size:15px}
+.vals{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:56px}
+.val{border:1px solid var(--line);border-radius:14px;padding:24px;text-align:center;display:flex;flex-direction:column;gap:10px}
+.val .sym{font-size:26px;color:var(--gold)}
+.val h3{font-family:var(--serif);font-size:20px}
+.val p{color:var(--mut);font-size:13px}
+/* quotes */
+.quote{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.quote .stars{color:var(--gold);letter-spacing:3px}
+.quote p{font-family:var(--serif);font-size:18px;font-style:italic;color:#e5ddca;flex:1}
+.quote small{color:var(--mut);letter-spacing:1px}
+/* newsletter */
+.news{background:linear-gradient(135deg,#1c1839,#241d4d);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.news-in{text-align:center;max-width:620px;margin:0 auto}
+.news form{display:flex;gap:12px;margin-top:26px}
+.news input{flex:1;background:rgba(13,11,30,.6);border:1px solid var(--line);border-radius:999px;padding:14px 22px;color:var(--ink);font-family:var(--sans);font-size:14px;outline:none}
+.news input:focus{border-color:var(--gold)}
+.news small{display:block;color:var(--mut);margin-top:14px;font-size:12px}
+/* faq */
+.faq-list{max-width:780px;margin:0 auto;display:flex;flex-direction:column;gap:14px}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:20px 24px}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;font-family:var(--serif);font-size:19px;font-weight:600;list-style:none;display:flex;justify-content:space-between;align-items:center}
+summary::after{content:"＋";color:var(--gold);font-size:18px}
+details[open] summary::after{content:"－"}
+details p{color:var(--mut);font-size:14px;margin-top:12px}
+/* footer */
+footer{border-top:1px solid var(--line);background:var(--bg2);padding:54px 0 30px}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.foot-grid h4{font-size:13px;letter-spacing:2px;text-transform:uppercase;color:var(--gold2);margin-bottom:14px}
+.foot-grid a,.foot-grid p{display:block;color:var(--mut);font-size:13px;margin-bottom:8px}
+.foot-grid a:hover{color:var(--gold2)}
+.disclaim{border-top:1px solid var(--line);padding-top:22px;color:#7d7466;font-size:12px;line-height:1.7}
+/* cart drawer */
+.drawer{position:fixed;top:0;right:-420px;width:400px;max-width:92vw;height:100vh;background:var(--bg2);border-left:1px solid var(--line);z-index:100;transition:right .35s;display:flex;flex-direction:column}
+.drawer.open{right:0}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:22px;border-bottom:1px solid var(--line)}
+.drawer header h3{font-family:var(--serif);font-size:22px}
+.drawer .close{background:none;border:none;color:var(--gold2);font-size:22px}
+.ditems{flex:1;overflow-y:auto;padding:18px 22px;display:flex;flex-direction:column;gap:14px}
+.ditem{display:flex;justify-content:space-between;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:14px}
+.ditem .nm{font-size:14px}
+.ditem .pr{color:var(--gold2);font-size:13px}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{background:none;border:1px solid var(--line);color:var(--gold2);width:24px;height:24px;border-radius:6px}
+.dfoot{padding:22px;border-top:1px solid var(--line)}
+.dtotal{display:flex;justify-content:space-between;margin-bottom:16px;font-size:16px}
+.dtotal b{color:var(--gold2);font-family:var(--serif);font-size:22px}
+.dnote{color:var(--mut);font-size:11px;margin-top:12px;line-height:1.6}
+.overlay{position:fixed;inset:0;background:rgba(5,4,14,.6);z-index:90;opacity:0;pointer-events:none;transition:.3s}
+.overlay.show{opacity:1;pointer-events:auto}
+/* modal */
+.modal{position:fixed;inset:0;z-index:110;display:none;align-items:center;justify-content:center;padding:20px}
+.modal.show{display:flex}
+.modal .box{background:var(--bg2);border:1px solid var(--gold);border-radius:18px;max-width:460px;width:100%;padding:34px;position:relative}
+.modal h3{font-family:var(--serif);font-size:26px;margin-bottom:6px}
+.modal .sub{color:var(--mut);font-size:13px;margin-bottom:20px}
+.modal label{display:block;font-size:12px;letter-spacing:1px;color:var(--gold2);margin:14px 0 6px;text-transform:uppercase}
+.modal input,.modal select{width:100%;background:rgba(13,11,30,.6);border:1px solid var(--line);border-radius:10px;padding:11px 14px;color:var(--ink);font-family:var(--sans);font-size:14px;outline:none}
+.modal input:focus,.modal select:focus{border-color:var(--gold)}
+.modal .btn{width:100%;justify-content:center;margin-top:22px}
+.modal .x{position:absolute;top:14px;right:18px;background:none;border:none;color:var(--mut);font-size:20px}
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(80px);background:var(--gold);color:#1a1530;padding:12px 26px;border-radius:999px;font-size:14px;font-weight:500;z-index:120;transition:.35s;opacity:0}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
+@media(max-width:900px){
+  .grid3,.grid4,.vals{grid-template-columns:repeat(2,1fr)}
+  .about-grid{grid-template-columns:1fr}
+  .trust-in{grid-template-columns:repeat(2,1fr)}
+  .foot-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:640px){
+  .nav-links{display:none;position:absolute;top:66px;left:0;right:0;background:var(--bg2);flex-direction:column;padding:20px;border-bottom:1px solid var(--line)}
+  .nav-links.open{display:flex}
+  .burger{display:block}
+  .grid3,.grid4,.vals{grid-template-columns:1fr}
+  .news form{flex-direction:column}
+  section{padding:60px 0}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== 导航 ===== -->
+<nav>
+  <div class="wrap nav-in">
+    <a class="logo" href="#home"><span class="moon">☾</span><span>LUNARA</span></a>
+    <div class="nav-links" id="navLinks">
+      <a href="#home" data-r="home"><span>Home</span></a>
+      <a href="#readings" data-r="readings"><span>Readings</span></a>
+      <a href="#shop" data-r="shop"><span>Shop</span></a>
+      <a href="#journal" data-r="journal"><span>Journal</span></a>
+      <a href="#about" data-r="about"><span>About</span></a>
+      <a href="#faq" data-r="faq"><span>FAQ</span></a>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px">
+      <button class="cart-btn" onclick="toggleCart(true)"><span>✦ Cart</span><span class="cart-n" id="cartN">0</span></button>
+      <button class="burger" onclick="document.getElementById('navLinks').classList.toggle('open')"><span>☰</span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- ===== 视图：首页 ===== -->
+<div class="view" id="v-home">
+  <div class="hero">
+    <img class="bg" src="assets/hero.jpg" alt="Celestial night sky with golden moon and zodiac wheel">
+    <div class="shade"></div>
+    <div class="wrap hero-in">
+      <div class="kicker"><span>Astrology · Tarot · Feng Shui</span></div>
+      <h1><span>Guidance Written<br>in the <em>Stars</em></span></h1>
+      <p class="sub"><span>Personal readings, ancient wisdom and curated ritual tools — to help you navigate love, career and the seasons of your life with clarity.</span></p>
+      <div class="cta-row">
+        <a class="btn solid" href="#readings"><span>Book a Reading</span></a>
+        <a class="btn ghost" href="#shop"><span>Explore the Shop</span></a>
+      </div>
+    </div>
+  </div>
+
+  <div class="trust"><div class="wrap trust-in">
+    <div><b>12,000+</b><small><span>Readings Delivered</span></small></div>
+    <div><b>4.9 / 5</b><small><span>Average Rating</span></small></div>
+    <div><b>40+</b><small><span>Countries Served</span></small></div>
+    <div><b>48h</b><small><span>Report Turnaround</span></small></div>
+  </div></div>
+
+  <section><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>Our Guidance</span></div>
+      <h2><span>Three Paths to Clarity</span></h2>
+      <p><span>Every reading is prepared personally by our practitioners — never generated, never generic.</span></p>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="sym">✶</span><h3><span>Natal Chart Reading</span></h3><p><span>A deep map of your birth sky: sun, moon, rising, houses and major aspects — delivered as a 20-page report plus a 60-minute video call.</span></p><div class="price"><span>$89</span></div><a class="btn ghost" href="#readings"><span>Learn More</span></a></div>
+      <div class="card"><span class="sym">☽</span><h3><span>Tarot Guidance</span></h3><p><span>One question, one clear answer. A focused 3-card or Celtic Cross session with a written summary you can revisit anytime.</span></p><div class="price"><span>$49</span></div><a class="btn ghost" href="#readings"><span>Learn More</span></a></div>
+      <div class="card"><span class="sym">✧</span><h3><span>Feng Shui Home Audit</span></h3><p><span>Send your floor plan; receive a room-by-room energy audit with practical, renter-friendly fixes for wealth, health and harmony corners.</span></p><div class="price"><span>$129</span></div><a class="btn ghost" href="#readings"><span>Learn More</span></a></div>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>The Apothecary</span></div>
+      <h2><span>Tools for Your Ritual</span></h2>
+      <p><span>Ethically sourced crystals and hand-finished ritual objects, cleansed and charged before shipping.</span></p>
+    </div>
+    <div class="grid3">
+      <div class="prod">
+        <div class="ph"><img src="assets/bracelet.jpg" alt="Amethyst intuition bracelet"></div>
+        <div class="pb"><h3><span>Amethyst Intuition Bracelet</span></h3><p><span>Amethyst, clear quartz & rose quartz with 14k gold spacers.</span></p><div class="row"><div class="price"><span>$39</span></div><button class="add" data-id="bracelet" data-name="Amethyst Intuition Bracelet" data-price="39"><span>Add to Cart</span></button></div></div>
+      </div>
+      <div class="prod">
+        <div class="ph"><img src="assets/tree.jpg" alt="Amethyst abundance tree"></div>
+        <div class="pb"><h3><span>Amethyst Abundance Tree</span></h3><p><span>Hand-twisted gemstone tree for your wealth corner.</span></p><div class="row"><div class="price"><span>$59</span></div><button class="add" data-id="tree" data-name="Amethyst Abundance Tree" data-price="59"><span>Add to Cart</span></button></div></div>
+      </div>
+      <div class="prod">
+        <div class="ph"><img src="assets/tarot.jpg" alt="Celestial tarot deck"></div>
+        <div class="pb"><h3><span>Celestial Tarot Deck</span></h3><p><span>78 gold-foiled cards with a 120-page guidebook.</span></p><div class="row"><div class="price"><span>$45</span></div><button class="add" data-id="tarot" data-name="Celestial Tarot Deck" data-price="45"><span>Add to Cart</span></button></div></div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:36px"><a class="btn ghost" href="#shop"><span>View All Products</span></a></div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>The Journal</span></div>
+      <h2><span>Wisdom, Weekly</span></h2>
+      <p><span>Seasonal forecasts, feng shui practice and crystal lore — free to read, written to be useful.</span></p>
+    </div>
+    <div class="grid3">
+      <a class="jcard" href="#article-1"><div class="jhead j1"><span>♓</span></div><div class="jbody"><small><span>Astrology · 8 min read</span></small><h3><span>Pisces Season 2026: Surrender, Then Rise</span></h3><p><span>What the last sign of the zodiac asks of every element — and the one ritual to do before the equinox.</span></p><span class="more"><span>Read Article →</span></span></div></a>
+      <a class="jcard" href="#article-2"><div class="jhead j2"><span>⌂</span></div><div class="jbody"><small><span>Feng Shui · 6 min read</span></small><h3><span>7 Feng Shui Fixes for a Home Office That Works</span></h3><p><span>Command position, cable clutter and the wealth corner — renter-friendly changes you can make this weekend.</span></p><span class="more"><span>Read Article →</span></span></div></a>
+      <a class="jcard" href="#article-3"><div class="jhead j3"><span>✶</span></div><div class="jbody"><small><span>Beginner Guide · 10 min read</span></small><h3><span>Your Birth Chart, Decoded: Sun, Moon & Rising</span></h3><p><span>The three placements that shape 80% of your chart — explained without the jargon.</span></p><span class="more"><span>Read Article →</span></span></div></a>
+    </div>
+  </div></section>
+
+  <section style="padding-top:0"><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>Kind Words</span></div>
+      <h2><span>From Our Community</span></h2>
+    </div>
+    <div class="grid3">
+      <div class="quote"><span class="stars"><span>★★★★★</span></span><p><span>“The natal reading named patterns I'd spent years in therapy trying to articulate. I cried — then I finally understood myself.”</span></p><small><span>— Maya R., London</span></small></div>
+      <div class="quote"><span class="stars"><span>★★★★★</span></span><p><span>“We moved our desks per the feng shui audit. Two months later our studio landed its biggest client. Coincidence? Maybe. Do it anyway.”</span></p><small><span>— Daniel & Priya, Austin</span></small></div>
+      <div class="quote"><span class="stars"><span>★★★★★</span></span><p><span>“The bracelet is genuinely beautiful — you can feel the quality. It arrived cleansed, wrapped in linen, with a little moon card.”</span></p><small><span>— Sofia M., Berlin</span></small></div>
+    </div>
+  </div></section>
+
+  <div class="news"><section><div class="wrap news-in">
+    <div class="kicker" style="justify-content:center"><span>Free Birth Chart Starter Guide</span></div>
+    <h2><span>Join the Moon Letter</span></h2>
+    <p style="color:var(--mut);margin-top:10px"><span>One email per lunar cycle: the season ahead, a simple ritual, and 10% off your first reading.</span></p>
+    <form onsubmit="return subscribe(event)">
+      <input type="email" required placeholder="your@email.com" aria-label="Email address">
+      <button class="btn solid" type="submit"><span>Subscribe</span></button>
+    </form>
+    <small><span>No spam, unsubscribe anytime. Demo form — connect your email platform before launch.</span></small>
+  </div></section></div>
+</div>
+
+<!-- ===== 视图：服务 ===== -->
+<div class="view" id="v-readings">
+  <section><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>Personal Sessions</span></div>
+      <h2><span>Book a Reading</span></h2>
+      <p><span>Sessions available worldwide by video call or written report. All readings include a recording or PDF you keep forever.</span></p>
+    </div>
+    <div class="grid4">
+      <div class="card"><span class="sym">✶</span><h3><span>Natal Chart Reading</span></h3><div class="tagrow"><span class="tag"><span>60-min video</span></span><span class="tag"><span>20-page PDF</span></span></div><p><span>Your complete birth sky decoded: personality, purpose, relationships and the decade ahead.</span></p><div class="price"><span>$89</span></div><button class="btn solid" onclick="openBooking('Natal Chart Reading — $89')"><span>Book Now</span></button></div>
+      <div class="card"><span class="sym">☽</span><h3><span>Tarot Guidance</span></h3><div class="tagrow"><span class="tag"><span>30-min video</span></span><span class="tag"><span>Written summary</span></span></div><p><span>One burning question — love, career or a crossroads. Clarity in a single focused session.</span></p><div class="price"><span>$49</span></div><button class="btn solid" onclick="openBooking('Tarot Guidance — $49')"><span>Book Now</span></button></div>
+      <div class="card"><span class="sym">✧</span><h3><span>Feng Shui Home Audit</span></h3><div class="tagrow"><span class="tag"><span>Floor-plan review</span></span><span class="tag"><span>5-page report</span></span></div><p><span>Room-by-room energy mapping with practical fixes for wealth, health and harmony — no renovation needed.</span></p><div class="price"><span>$129</span></div><button class="btn solid" onclick="openBooking('Feng Shui Home Audit — $129')"><span>Book Now</span></button></div>
+      <div class="card"><span class="sym">☉</span><h3><span>Year Ahead Forecast</span></h3><div class="tagrow"><span class="tag"><span>12-month map</span></span><span class="tag"><span>PDF + audio</span></span></div><p><span>Your personal year mapped month by month: key windows for love, work, money and rest.</span></p><div class="price"><span>$69</span></div><button class="btn solid" onclick="openBooking('Year Ahead Forecast — $69')"><span>Book Now</span></button></div>
+    </div>
+    <div style="max-width:720px;margin:56px auto 0;text-align:center;color:var(--mut);font-size:14px">
+      <p><span>How it works: choose a session → pick a time → share your birth details or floor plan → receive your reading within 48 hours of your slot. Reschedule free up to 24h before.</span></p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===== 视图：商店 ===== -->
+<div class="view" id="v-shop">
+  <section><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>The Apothecary</span></div>
+      <h2><span>Crystals & Ritual Tools</span></h2>
+      <p><span>Every piece is ethically sourced, hand-finished, and cleansed under the full moon before it ships. Worldwide delivery in 5–9 days.</span></p>
+    </div>
+    <div class="grid3">
+      <div class="prod"><div class="ph"><img src="assets/bracelet.jpg" alt="Amethyst intuition bracelet"></div><div class="pb"><h3><span>Amethyst Intuition Bracelet</span></h3><p><span>8mm amethyst, clear quartz & rose quartz, 14k gold spacers. Fits 15–18cm wrists.</span></p><div class="row"><div class="price"><span>$39</span></div><button class="add" data-id="bracelet" data-name="Amethyst Intuition Bracelet" data-price="39"><span>Add to Cart</span></button></div></div></div>
+      <div class="prod"><div class="ph"><img src="assets/tree.jpg" alt="Amethyst abundance tree"></div><div class="pb"><h3><span>Amethyst Abundance Tree</span></h3><p><span>300+ gemstone leaves on hand-twisted brass wire, 22cm tall. Place in your southeast wealth corner.</span></p><div class="row"><div class="price"><span>$59</span></div><button class="add" data-id="tree" data-name="Amethyst Abundance Tree" data-price="59"><span>Add to Cart</span></button></div></div></div>
+      <div class="prod"><div class="ph"><img src="assets/tarot.jpg" alt="Celestial tarot deck"></div><div class="pb"><h3><span>Celestial Tarot Deck</span></h3><p><span>78 gold-foiled cards, linen-finish stock, magnetic keepsake box and 120-page guidebook.</span></p><div class="row"><div class="price"><span>$45</span></div><button class="add" data-id="tarot" data-name="Celestial Tarot Deck" data-price="45"><span>Add to Cart</span></button></div></div></div>
+      <div class="prod"><div class="ph"><img src="assets/incense.jpg" alt="Brass ritual incense set"></div><div class="pb"><h3><span>Brass Ritual Incense Set</span></h3><p><span>Hand-cast brass burner, ceramic dish and 40 sandalwood sticks for daily clearing rituals.</span></p><div class="row"><div class="price"><span>$29</span></div><button class="add" data-id="incense" data-name="Brass Ritual Incense Set" data-price="29"><span>Add to Cart</span></button></div></div></div>
+      <div class="prod"><div class="grad-ph"><span>◆</span></div><div class="pb"><h3><span>Clear Quartz Generator Point</span></h3><p><span>AAA-grade 9cm point for intention-setting and amplifying other stones. Comes with a linen pouch.</span></p><div class="row"><div class="price"><span>$25</span></div><button class="add" data-id="quartz" data-name="Clear Quartz Generator Point" data-price="25"><span>Add to Cart</span></button></div></div></div>
+      <div class="prod"><div class="grad-ph"><span>☾</span></div><div class="pb"><h3><span>Moon Phase Altar Cloth</span></h3><p><span>60cm organic cotton cloth printed with the eight lunar phases in gold. Machine washable.</span></p><div class="row"><div class="price"><span>$22</span></div><button class="add" data-id="cloth" data-name="Moon Phase Altar Cloth" data-price="22"><span>Add to Cart</span></button></div></div></div>
+    </div>
+    <div style="max-width:720px;margin:48px auto 0;text-align:center;color:var(--mut);font-size:13px">
+      <p><span>Free worldwide shipping over $60 · 30-day returns · Each order ships with a care card and a handwritten moon blessing.</span></p>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===== 视图：博客列表 ===== -->
+<div class="view" id="v-journal">
+  <section><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>The Journal</span></div>
+      <h2><span>Wisdom, Weekly</span></h2>
+      <p><span>Practical mysticism for modern life — forecasts, guides and lore, free forever.</span></p>
+    </div>
+    <div class="grid3">
+      <a class="jcard" href="#article-1"><div class="jhead j1"><span>♓</span></div><div class="jbody"><small><span>Astrology · 8 min</span></small><h3><span>Pisces Season 2026: Surrender, Then Rise</span></h3><p><span>What the last sign of the zodiac asks of every element.</span></p><span class="more"><span>Read →</span></span></div></a>
+      <a class="jcard" href="#article-2"><div class="jhead j2"><span>⌂</span></div><div class="jbody"><small><span>Feng Shui · 6 min</span></small><h3><span>7 Feng Shui Fixes for a Home Office That Works</span></h3><p><span>Renter-friendly changes you can make this weekend.</span></p><span class="more"><span>Read →</span></span></div></a>
+      <a class="jcard" href="#article-3"><div class="jhead j3"><span>✶</span></div><div class="jbody"><small><span>Guide · 10 min</span></small><h3><span>Your Birth Chart, Decoded: Sun, Moon & Rising</span></h3><p><span>The three placements that shape 80% of your chart.</span></p><span class="more"><span>Read →</span></span></div></a>
+      <a class="jcard" href="#article-4"><div class="jhead j4"><span>◆</span></div><div class="jbody"><small><span>Crystal Lore · 5 min</span></small><h3><span>Amethyst: The Stone of Intuition</span></h3><p><span>History, lore and how to care for the crown-chakra stone.</span></p><span class="more"><span>Read →</span></span></div></a>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===== 视图：文章 ===== -->
+<div class="view" id="v-article-1"><div class="article">
+  <button class="back" onclick="location.hash='journal'"><span>← Back to Journal</span></button>
+  <div class="meta"><span>Astrology · February 2026 · 8 min read</span></div>
+  <h1><span>Pisces Season 2026: Surrender, Then Rise</span></h1>
+  <p><span>Every zodiac year ends in Pisces — the sign of dissolution, dreams and the oceanic feeling that everything is connected. Before the sun enters Aries and the wheel begins again, we are asked to do the hardest thing in modern life: stop pushing.</span></p>
+  <h3><span>What Pisces Season Actually Asks</span></h3>
+  <p><span>Pisces rules the twelfth house of rest, release and the unconscious. This is not a season for launching; it is a season for composting. Review the year honestly. Which projects drained you? Which relationships were carried by obligation rather than love? Write them down — Pisces responds to ritual, and a list burned safely or torn and released is a ritual.</span></p>
+  <h3><span>By Element</span></h3>
+  <p><span>Fire signs (Aries, Leo, Sagittarius): rest is your assignment; schedule it like a meeting. Earth signs (Taurus, Virgo, Capricorn): loosen one rule you've been enforcing on yourself. Air signs (Gemini, Libra, Aquarius): feel the feeling before you analyze it. Water signs (Cancer, Scorpio, Pisces): you are in your element — dream deliberately, keep a notebook by the bed.</span></p>
+  <h3><span>One Ritual Before the Equinox</span></h3>
+  <p><span>On the last evening of Pisces season, light a candle, place a bowl of water beside it, and speak aloud one thing you are releasing and one thing you are inviting. Blow out the candle, pour the water into the earth. Then wake up on the equinox and begin — truly begin. The stars incline; they do not compel. The rising is yours to do.</span></p>
+</div></div>
+
+<div class="view" id="v-article-2"><div class="article">
+  <button class="back" onclick="location.hash='journal'"><span>← Back to Journal</span></button>
+  <div class="meta"><span>Feng Shui · January 2026 · 6 min read</span></div>
+  <h1><span>7 Feng Shui Fixes for a Home Office That Actually Works</span></h1>
+  <p><span>Classical feng shui is, at heart, environmental psychology with a two-thousand-year head start. You don't need to believe in qi to benefit from these seven adjustments — you only need a desk and a free afternoon.</span></p>
+  <h3><span>1–3: Position, Back, Light</span></h3>
+  <p><span>First, take the command position: sit so you can see the door without being directly in line with it. Second, give your back a wall — a solid backing reduces low-grade vigilance your nervous system pays for all day. Third, face or sit near natural light; if impossible, add a warm lamp at 2700K to the far corner.</span></p>
+  <h3><span>4–5: Cables and Corners</span></h3>
+  <p><span>Bundle every cable. In feng shui terms, tangled cords are tangled qi; in practical terms, visual noise measurably raises cortisol. Then find the southeast corner of your office — the traditional wealth area — and place something living and healthy there: a plant, or an amethyst tree if your light is poor.</span></p>
+  <h3><span>6–7: Water and the Door</span></h3>
+  <p><span>Add a small water element or an image of calm water on the north wall (career sector). Finally, fix the door: it should open fully, silently, without hitting clutter. Opportunities, as the old masters said, enter through doors that open all the way. Two thousand years later, the advice still costs nothing and still works.</span></p>
+</div></div>
+
+<div class="view" id="v-article-3"><div class="article">
+  <button class="back" onclick="location.hash='journal'"><span>← Back to Journal</span></button>
+  <div class="meta"><span>Beginner Guide · Updated 2026 · 10 min read</span></div>
+  <h1><span>Your Birth Chart, Decoded: Sun, Moon & Rising</span></h1>
+  <p><span>A birth chart is a photograph of the sky from your exact birthplace at your exact birth minute. It contains dozens of placements, but three of them — sun, moon and rising — describe most of what people mean when they say "that's so me."</span></p>
+  <h3><span>Sun: The Engine</span></h3>
+  <p><span>Your sun sign is your core motivation — what you are here to grow into, not necessarily what you already are. A Leo sun is learning to create bravely; a Virgo sun is learning to serve precisely. If you've never felt like your sun sign, you may simply be early in the curriculum.</span></p>
+  <h3><span>Moon: The Inner Room</span></h3>
+  <p><span>The moon is your private self: what soothes you, what you need when nobody is watching. A Scorpio moon needs depth and honesty; a Gemini moon needs conversation and variety. Relationships fail when two people feed each other's suns but starve each other's moons.</span></p>
+  <h3><span>Rising: The Doorway</span></h3>
+  <p><span>The rising sign (ascendant) is the mask that is also a door — how the world meets you and how you instinctively meet the world. It changes every two hours, which is why birth time matters. Know these three placements and you hold the skeleton key to the rest of the chart. Want the full map? That's what our natal reading is for.</span></p>
+</div></div>
+
+<div class="view" id="v-article-4"><div class="article">
+  <button class="back" onclick="location.hash='journal'"><span>← Back to Journal</span></button>
+  <div class="meta"><span>Crystal Lore · 5 min read</span></div>
+  <h1><span>Amethyst: The Stone of Intuition</span></h1>
+  <p><span>The Greeks named it amethystos — "not drunken" — believing the violet quartz kept the mind clear. Two millennia later it remains the most loved stone in the crown-chakra tradition: the one practitioners reach for when the noise gets loud.</span></p>
+  <h3><span>History and Lore</span></h3>
+  <p><span>Medieval bishops wore amethyst rings; Leonardo da Vinci wrote that it dissipated evil thoughts and quickened intelligence. In crystal tradition it is the stone of sober intuition — insight without illusion, calm without sedation.</span></p>
+  <h3><span>Care and Use</span></h3>
+  <p><span>Keep amethyst out of direct sunlight — its violet fades over months of UV. Cleanse it monthly under running lukewarm water or overnight moonlight; avoid salt, which dulls the polish. For use, hold it during journaling, place it on the desk's far-left corner, or simply wear it against the wrist. Whatever mechanism you believe in — mineral, ritual or reminder — the practice is the same: a daily pause to ask what you actually know.</span></p>
+</div></div>
+
+<!-- ===== 视图：关于 ===== -->
+<div class="view" id="v-about">
+  <section><div class="wrap">
+    <div class="about-grid">
+      <img src="assets/study.jpg" alt="A mystic's study at dusk with tarot cards and candles">
+      <div>
+        <div class="kicker"><span>Our Story</span></div>
+        <h2><span>East Meets West,<br>Star Meets Stone</span></h2>
+        <p><span>LUNARA began with a simple observation: the world's great divinatory traditions — Western astrology, the tarot, and Chinese feng shui and destiny studies — kept describing the same human patterns in different languages.</span></p>
+        <p><span>Our practitioners train in at least two traditions and read in plain English. No doom, no curses, no upsells of fear. A reading should leave you clearer and calmer than it found you — with something practical to do on Monday morning.</span></p>
+        <p><span>Every crystal in our apothecary is ethically sourced from small-lot miners, and every order is packed by hand with a written moon blessing.</span></p>
+      </div>
+    </div>
+    <div class="vals">
+      <div class="val"><span class="sym"><span>✶</span></span><h3><span>Personal, Never Generated</span></h3><p><span>Every chart and spread is prepared by a trained human practitioner.</span></p></div>
+      <div class="val"><span class="sym"><span>☽</span></span><h3><span>Ethics First</span></h3><p><span>No fear-based selling. No medical, legal or financial promises. Ever.</span></p></div>
+      <div class="val"><span class="sym"><span>✧</span></span><h3><span>Practical Mysticism</span></h3><p><span>Every session ends with concrete steps, not vague predictions.</span></p></div>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===== 视图：FAQ ===== -->
+<div class="view" id="v-faq">
+  <section><div class="wrap">
+    <div class="sec-head">
+      <div class="kicker"><span>Good to Know</span></div>
+      <h2><span>Questions & Answers</span></h2>
+    </div>
+    <div class="faq-list">
+      <details><summary><span>Are readings a substitute for professional advice?</span></summary><p><span>No. All readings and content are for guidance and entertainment purposes only. They are not a substitute for professional medical, psychological, legal or financial advice, and we never make health or investment predictions.</span></p></details>
+      <details><summary><span>What do I need to provide for a reading?</span></summary><p><span>For astrology: birth date, exact birth time and birth city. For tarot: your question and a little context. For feng shui: a floor plan with compass direction and a few photos. Everything is kept confidential.</span></p></details>
+      <details><summary><span>How fast will I receive my reading?</span></summary><p><span>Video sessions happen at your booked slot; written reports arrive within 48 hours of the session. You keep the recording or PDF forever.</span></p></details>
+      <details><summary><span>What is your refund policy?</span></summary><p><span>Reschedule free up to 24 hours before your slot. If we must cancel, you get a full refund or priority rebooking. Physical products: 30-day returns in original condition.</span></p></details>
+      <details><summary><span>Do you ship worldwide?</span></summary><p><span>Yes — 5–9 business days to most countries, free over $60. Crystals ship cleansed, wrapped in linen with a care card.</span></p></details>
+      <details><summary><span>How is my data handled?</span></summary><p><span>Birth details are used only to prepare your reading, stored encrypted, and deleted on request. We never sell data. A full privacy policy page should be added before launch.</span></p></details>
+      <details><summary><span>How do I contact you?</span></summary><p><span>Email hello@lunara.example (placeholder — replace with your real domain email before launch). We reply within one business day.</span></p></details>
+    </div>
+  </div></section>
+</div>
+
+<!-- ===== 页脚 ===== -->
+<footer><div class="wrap">
+  <div class="foot-grid">
+    <div>
+      <a class="logo" href="#home" style="margin-bottom:14px"><span class="moon">☾</span><span>LUNARA</span></a>
+      <p><span>Astrology, tarot and feng shui for modern life. Guidance written in the stars, grounded on the earth.</span></p>
+    </div>
+    <div>
+      <h4><span>Explore</span></h4>
+      <a href="#readings"><span>Book a Reading</span></a>
+      <a href="#shop"><span>Crystals & Tools</span></a>
+      <a href="#journal"><span>The Journal</span></a>
+      <a href="#about"><span>Our Story</span></a>
+    </div>
+    <div>
+      <h4><span>Support</span></h4>
+      <a href="#faq"><span>FAQ & Policies</span></a>
+      <a href="#faq"><span>Shipping & Returns</span></a>
+      <a href="#faq"><span>Privacy</span></a>
+      <a href="#faq"><span>Contact</span></a>
+    </div>
+  </div>
+  <div class="disclaim">
+    <p><span>© 2026 LUNARA. All readings, articles and products are offered for guidance and entertainment purposes only and are not a substitute for professional medical, legal, psychological or financial advice. Outcomes are not guaranteed. Template site — replace sample testimonials, statistics, contact details and policy pages with your real business information before launch.</span></p>
+  </div>
+</div></footer>
+
+<!-- ===== 购物车抽屉 ===== -->
+<div class="overlay" id="ovl" onclick="toggleCart(false)"></div>
+<div class="drawer" id="drawer">
+  <header><h3><span>Your Cart</span></h3><button class="close" onclick="toggleCart(false)"><span>✕</span></button></header>
+  <div class="ditems" id="ditems"></div>
+  <div class="dfoot">
+    <div class="dtotal"><span><span>Subtotal</span></span><b id="dtotal">$0</b></div>
+    <button class="btn solid" style="width:100%;justify-content:center" onclick="checkout()"><span>Checkout</span></button>
+    <p class="dnote"><span>Demo checkout — connect Stripe / PayPal (or export to Shopify / WooCommerce) before taking real orders.</span></p>
+  </div>
+</div>
+
+<!-- ===== 预约弹窗 ===== -->
+<div class="modal" id="bmodal">
+  <div class="box">
+    <button class="x" onclick="closeBooking()"><span>✕</span></button>
+    <h3><span>Book Your Session</span></h3>
+    <p class="sub" id="bService"><span>Natal Chart Reading</span></p>
+    <form onsubmit="return submitBooking(event)">
+      <label><span>Your Name</span></label><input required placeholder="Full name">
+      <label><span>Email</span></label><input type="email" required placeholder="you@email.com">
+      <label><span>Preferred Date</span></label><input type="date" required>
+      <button class="btn solid" type="submit"><span>Request Booking</span></button>
+    </form>
+    <p class="dnote" style="margin-top:14px"><span>Demo form — connect Calendly / Stripe Payment Links before launch.</span></p>
+  </div>
+</div>
+
+<div class="toast" id="toast"><span id="toastMsg">Added to cart</span></div>
+
+<script>
+/* ===== 路由 ===== */
+var ROUTES=['home','readings','shop','journal','about','faq','article-1','article-2','article-3','article-4'];
+function route(){
+  var h=(location.hash||'#home').slice(1);
+  if(ROUTES.indexOf(h)<0)h='home';
+  document.querySelectorAll('.view').forEach(function(v){v.classList.remove('on')});
+  document.getElementById('v-'+h).classList.add('on');
+  document.querySelectorAll('.nav-links a').forEach(function(a){
+    a.classList.toggle('on',a.dataset.r===h||(h.indexOf('article')===0&&a.dataset.r==='journal'));
+  });
+  document.getElementById('navLinks').classList.remove('open');
+  window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',route);route();
+
+/* ===== 购物车 ===== */
+var cart={};
+try{cart=JSON.parse(localStorage.getItem('lunara_cart')||'{}')}catch(e){cart={}}
+function saveCart(){localStorage.setItem('lunara_cart',JSON.stringify(cart));renderCart()}
+function renderCart(){
+  var n=0,total=0,html='';
+  for(var id in cart){var it=cart[id];n+=it.q;total+=it.q*it.p;
+    html+='<div class="ditem"><div><div class="nm"><span>'+it.n+'</span></div><div class="pr"><span>$'+it.p+' each</span></div></div>'+
+    '<div class="qty"><button onclick="chQty(\''+id+'\',-1)"><span>−</span></button><span>'+it.q+'</span><button onclick="chQty(\''+id+'\',1)"><span>＋</span></button></div></div>';}
+  if(!n)html='<p style="color:var(--mut);font-size:14px;text-align:center;margin-top:30px"><span>Your cart is empty — the stars await.</span></p>';
+  document.getElementById('ditems').innerHTML=html;
+  document.getElementById('cartN').textContent=n;
+  document.getElementById('dtotal').textContent='$'+total;
+}
+function chQty(id,d){if(!cart[id])return;cart[id].q+=d;if(cart[id].q<=0)delete cart[id];saveCart()}
+function toggleCart(open){
+  document.getElementById('drawer').classList.toggle('open',open);
+  document.getElementById('ovl').classList.toggle('show',open);
+}
+document.querySelectorAll('.add').forEach(function(b){
+  b.addEventListener('click',function(){
+    var id=b.dataset.id;
+    if(cart[id])cart[id].q++;else cart[id]={n:b.dataset.name,p:+b.dataset.price,q:1};
+    saveCart();toast('Added to cart ✦');
+  });
+});
+function checkout(){toast('Demo checkout — connect Stripe/PayPal to accept payments')}
+renderCart();
+
+/* ===== 预约 ===== */
+function openBooking(s){document.getElementById('bService').innerHTML='<span>'+s+'</span>';document.getElementById('bmodal').classList.add('show')}
+function closeBooking(){document.getElementById('bmodal').classList.remove('show')}
+function submitBooking(e){e.preventDefault();closeBooking();toast('Request received (demo) — we will email you shortly');return false}
+function subscribe(e){e.preventDefault();e.target.reset();toast('Welcome to the Moon Letter ☾ (demo)');return false}
+
+/* ===== toast ===== */
+var tt;
+function toast(m){document.getElementById('toastMsg').textContent=m;var t=document.getElementById('toast');t.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('show')},2600)}
+</script>
+</body>
+</html>
